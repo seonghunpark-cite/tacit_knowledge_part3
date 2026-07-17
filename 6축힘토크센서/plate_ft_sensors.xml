@@ -1,0 +1,81 @@
+<mujoco model="ft_plate">
+
+    <option 
+        gravity="0 0 -9.81"
+        timestep="0.0005"/>
+
+
+    <visual>
+        <headlight diffuse="0.8 0.8 0.8"
+                   ambient="0.3 0.3 0.3"
+                   specular="0.2 0.2 0.2"/>
+    </visual>
+
+
+    <worldbody>
+
+
+        <light pos="0 0 2"
+               dir="0 0 -1"
+               directional="true"/>
+
+        <light pos="1 1 1"/>
+
+
+
+        <!-- ground -->
+        <geom
+            type="plane"
+            size="2 2 0.1"/>
+
+
+
+
+        <!-- plate -->
+        <body name="plate"
+              pos="0 0 0.05">
+
+
+            <geom
+                name="plate_geom"
+                type="box"
+                size="0.2 0.2 0.005"
+                mass="5"
+                contype="1"
+                conaffinity="1"
+                margin="0.001"
+                rgba="0.3 0.3 0.8 1"/>
+
+
+        </body>
+
+
+
+
+
+        <!-- press -->
+        <body name="press"
+              pos="0 0 0.20">
+
+
+            <freejoint name="press_joint"/>
+
+
+            <geom
+                name="press_geom"
+                type="sphere"
+                size="0.03"
+                mass="1"
+                contype="1"
+                conaffinity="1"
+                margin="0.001"
+                rgba="0.8 0.2 0.2 1"/>
+
+
+        </body>
+
+
+    </worldbody>
+
+
+</mujoco>

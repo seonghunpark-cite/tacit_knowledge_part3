@@ -1,0 +1,30 @@
+<mujoco model="fr5_bowl">
+    
+    <compiler angle="radian"/>
+
+    <asset>
+        <mesh
+            name="bowl_mesh"
+            file="hemosphere.stl"
+            scale="0.001 0.001 0.001"/>
+    </asset>
+
+    <worldbody>
+
+        <light
+            pos="0 0 2"
+            dir="0 0 -1"/>
+
+        <body name="bowl"
+              pos="-0.45 0.0 0.25">
+
+            <geom
+                type="mesh"
+                mesh="bowl_mesh"
+                rgba="0.8 0.8 0.8 1"/>
+
+        </body>
+
+    </worldbody>
+
+</mujoco>

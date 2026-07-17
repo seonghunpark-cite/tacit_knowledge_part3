@@ -1,0 +1,21 @@
+<mujoco model="fr5_plate">
+
+    <include file="./fairino_description/urdf/fairino5_v6.urdf"/>
+
+    <worldbody>
+
+        <body name="plate"
+              pos="-0.45 0 0.25">
+
+            <geom
+                name="plate_geom"
+                type="box"
+                size="0.2 0.2 0.005"
+                mass="5"
+                rgba="0.3 0.3 0.8 1"/>
+
+        </body>
+
+    </worldbody>
+
+</mujoco>

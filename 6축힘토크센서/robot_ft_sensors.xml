@@ -1,0 +1,94 @@
+<mujoco model="ft_plate">
+
+    <option gravity="0 0 -9.81"
+            timestep="0.001"/>
+
+
+    <visual>
+
+        <headlight diffuse="0.8 0.8 0.8"
+                   ambient="0.3 0.3 0.3"
+                   specular="0.2 0.2 0.2"/>
+
+    </visual>
+
+
+
+    <worldbody>
+
+
+
+        <!-- light -->
+
+        <light pos="0 0 2"
+               dir="0 0 -1"
+               directional="true"/>
+
+
+        <light pos="1 1 1"/>
+
+
+
+
+        <!-- ground -->
+
+        <geom
+            name="ground"
+            type="plane"
+            size="2 2 0.1"/>
+
+
+
+
+
+        <!-- FT plate -->
+
+        <body name="plate"
+              pos="0 0 0.05">
+
+
+            <geom
+                name="plate_geom"
+                type="box"
+                size="0.2 0.2 0.005"
+                mass="5"
+                rgba="0.3 0.3 0.8 1"/>
+
+
+        </body>
+
+
+
+
+
+
+        <!-- Robot End Effector -->
+
+        <body name="ee"
+              pos="0 0 0.15">
+
+
+            <freejoint/>
+
+
+
+            <!-- flat tool -->
+
+            <geom
+                name="ee_geom"
+                type="box"
+                size="0.04 0.04 0.02"
+                mass="2"
+                rgba="0.8 0.2 0.2 1"/>
+
+
+
+        </body>
+
+
+
+
+    </worldbody>
+
+
+</mujoco>

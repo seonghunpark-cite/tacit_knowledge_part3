@@ -1,0 +1,92 @@
+<mujoco model="fr5_press">
+
+    <compiler angle="radian"/>
+    <option timestep="0.001"
+            gravity="0 0 -9.81"/>
+
+    <worldbody>
+
+        <!-- 바닥 -->
+        <geom name="floor"
+              type="plane"
+              size="2 2 0.1"
+              rgba="0.9 0.9 0.9 1"/>
+
+        <!-- 테이블 -->
+        <body name="table"
+              pos="0 0 0.35">
+
+            <geom name="table_geom"
+                  type="box"
+                  size="0.3 0.3 0.02"
+                  mass="20"
+                  rgba="0.6 0.5 0.4 1"/>
+
+        </body>
+
+        <!-- 판 -->
+        <body name="plate"
+              pos="0 0 0.38">
+
+            <geom name="plate_geom"
+                  type="box"
+                  size="0.1 0.1 0.005"
+                  mass="0.5"
+                  rgba="0.8 0.8 0.8 1"/>
+
+        </body>
+
+        <!-- 압축기 -->
+        <body name="press_head"
+              pos="0 0 0.60">
+
+            <!-- Z축 이동 -->
+            <joint name="z_slide"
+                   type="slide"
+                   axis="0 0 1"
+                   range="-0.25 0.05"/>
+
+            <!-- 움직이는 몸체 -->
+            <geom type="box"
+                  size="0.03 0.03 0.03"
+                  mass="2"
+                  rgba="0.2 0.2 0.8 1"/>
+
+            <!-- FT 센서 위치 -->
+            <site name="ft_site"
+                  pos="0 0 -0.03"
+                  size="0.005"
+                  rgba="1 0 0 1"/>
+
+            <!-- 누르는 툴 -->
+            <geom name="tool_tip"
+                  type="cylinder"
+                  pos="0 0 -0.08"
+                  size="0.02 0.05"
+                  mass="0.5"
+                  rgba="0.2 0.2 0.2 1"/>
+
+        </body>
+
+    </worldbody>
+
+    <actuator>
+
+        <position joint="z_slide"
+                  kp="5000"/>
+
+    </actuator>
+
+    <sensor>
+
+        <force
+            name="ee_force"
+            site="ft_site"/>
+
+        <torque
+            name="ee_torque"
+            site="ft_site"/>
+
+    </sensor>
+
+</mujoco>

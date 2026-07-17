@@ -1,0 +1,80 @@
+<mujoco model="hemisphere_loadcell_table">
+    <compiler angle="degree" autolimits="true"/>
+    <option timestep="0.001" gravity="0 0 -9.81" integrator="implicitfast">
+        <flag contact="enable"/>
+    </option>
+
+    <default>
+        <geom friction="1.0 0.02 0.002" solref="0.008 1" solimp="0.95 0.99 0.001"/>
+    </default>
+
+    <visual>
+        <global azimuth="135" elevation="-25"/>
+        <quality shadowsize="4096"/>
+        <headlight ambient="0.35 0.35 0.35" diffuse="0.75 0.75 0.75"/>
+    </visual>
+
+    <asset>
+        <material name="wood" rgba="0.62 0.42 0.22 1"/>
+        <material name="mold" rgba="0.20 0.42 0.72 0.42"/>
+        <material name="cell" rgba="0.75 0.75 0.78 1"/>
+        <material name="floor" rgba="0.18 0.20 0.22 1"/>
+    </asset>
+
+    <worldbody>
+        <light pos="0 0 1.8" dir="0 0 -1"/>
+        <geom name="floor" type="plane" size="1.2 1.2 0.02"
+              pos="0 0 0" material="floor" contype="0" conaffinity="0"/>
+
+        <geom name="loadcell_1" type="box" pos="0 0 0.020"
+              size="0.030 0.030 0.005" material="cell"/>
+        <site name="loadcell_site_1" type="box" pos="0 0 0.026"
+              size="0.032 0.032 0.004" rgba="0.2 0.9 0.2 0.25"/>
+
+        <geom name="loadcell_2" type="box" pos="-0.300 -0.300 0.020"
+              size="0.030 0.030 0.005" material="cell"/>
+        <site name="loadcell_site_2" type="box" pos="-0.300 -0.300 0.026"
+              size="0.032 0.032 0.004" rgba="0.2 0.9 0.2 0.25"/>
+
+        <geom name="loadcell_3" type="box" pos="0.300 -0.300 0.020"
+              size="0.030 0.030 0.005" material="cell"/>
+        <site name="loadcell_site_3" type="box" pos="0.300 -0.300 0.026"
+              size="0.032 0.032 0.004" rgba="0.2 0.9 0.2 0.25"/>
+
+        <geom name="loadcell_4" type="box" pos="0.300 0.300 0.020"
+              size="0.030 0.030 0.005" material="cell"/>
+        <site name="loadcell_site_4" type="box" pos="0.300 0.300 0.026"
+              size="0.032 0.032 0.004" rgba="0.2 0.9 0.2 0.25"/>
+
+        <geom name="loadcell_5" type="box" pos="-0.300 0.300 0.020"
+              size="0.030 0.030 0.005" material="cell"/>
+        <site name="loadcell_site_5" type="box" pos="-0.300 0.300 0.026"
+              size="0.032 0.032 0.004" rgba="0.2 0.9 0.2 0.25"/>
+
+        <body name="table_body" pos="0 0 0.0342">
+            <freejoint name="table_freejoint"/>
+            <inertial pos="0 0 0" mass="9"
+                      diaginertia="0.480243 0.480243 0.960000"/>
+
+            <geom name="plywood" type="box" pos="0 0 0"
+                  size="0.400 0.400 0.009" material="wood" mass="0"/>
+
+            <geom name="hemisphere_visual" type="sphere" pos="0 0 0.009"
+                  size="0.300" material="mold" mass="0"
+                  contype="0" conaffinity="0"/>
+
+            <site name="sphere_center" type="sphere" pos="0 0 0.009"
+                  size="0.008" rgba="1 0.2 0.2 1"/>
+            <site name="force_point" type="sphere" pos="0 0 0.309"
+                  size="0.014" rgba="1 0.75 0.1 1"/>
+        </body>
+    </worldbody>
+
+    <sensor>
+        <touch name="F1" site="loadcell_site_1"/>
+        <touch name="F2" site="loadcell_site_2"/>
+        <touch name="F3" site="loadcell_site_3"/>
+        <touch name="F4" site="loadcell_site_4"/>
+        <touch name="F5" site="loadcell_site_5"/>
+    </sensor>
+</mujoco>
