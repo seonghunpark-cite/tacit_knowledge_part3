@@ -65,3 +65,4 @@
         <touch name="F5" site="loadcell_site_5"/>
     </sensor>
 </mujoco>
+

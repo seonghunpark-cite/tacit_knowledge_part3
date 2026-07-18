@@ -4,6 +4,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
+
 DATA_PATH = Path(__file__).with_name("replay_path_predictions.csv")
 OUTPUT_3D_PATH = Path(__file__).with_name("actual_vs_predicted_3d.png")
 OUTPUT_ERROR_PATH = Path(__file__).with_name("position_error_vs_time.png")

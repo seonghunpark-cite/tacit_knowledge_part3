@@ -23,7 +23,7 @@ MODEL_FILE = Path(__file__).with_name("surface_knn_estimator.joblib")
 OUTPUT_PATH = Path(__file__).with_name("replay_path_predictions.csv")
 TARGET_FORCE_N = 50.0
 SETTLE_TIME_S = 2.0
-SEGMENT_TIME_S = 5.0
+SEGMENT_TIME_S = 1.0
 NUM_SEGMENTS = 5
 FORCE_RAMP_TIME_S = 0.5
 PRELOAD_SETTLE_TIME_S = 1.5
@@ -31,7 +31,7 @@ MIN_VALID_FORCE_N = 10.0
 MAX_POLAR_ANGLE_DEG = 75.0
 RANDOM_SEED = None
 RUN_WITH_VIEWER = True
-REALTIME = True
+REALTIME = False
 DISTANCE_EPSILON = 1e-8
 
 

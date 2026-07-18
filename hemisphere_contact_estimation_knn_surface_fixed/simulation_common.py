@@ -77,3 +77,4 @@ def make_features(delta_forces):
         return None
     ratios = delta_forces / total
     return np.concatenate([ratios, [total]])
+

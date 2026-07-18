@@ -6,7 +6,7 @@ import numpy as np
 import pandas as pd
 from sklearn.neighbors import NearestNeighbors
 
-from simulation_common import RADIUS
+RADIUS_MM = 0.300
 
 DATA_PATH = Path(__file__).with_name("hemisphere_surface_database.csv")
 MODEL_PATH = Path(__file__).with_name("surface_knn_estimator.joblib")
@@ -43,7 +43,7 @@ def estimate_points(query_features, neighbor_model, database_features, database_
     predictions = np.sum(database_points[indices] * weights[:, :, None], axis=1)
 
     norms = np.linalg.norm(predictions, axis=1, keepdims=True)
-    predictions = predictions * (RADIUS * 1000.0) / np.maximum(norms, DISTANCE_EPSILON)
+    predictions = predictions * (RADIUS_MM * 1000.0) / np.maximum(norms, DISTANCE_EPSILON)
     return predictions, distances, indices, weights
 
 
@@ -85,7 +85,7 @@ def main():
         "feature_std": feature_std,
         "feature_order": feature_columns,
         "k_neighbors": K_NEIGHBORS,
-        "radius_mm": RADIUS * 1000.0,
+        "radius_mm": RADIUS_MM * 1000.0,
         "force_direction": data["force_direction"].iloc[0]
     }
     joblib.dump(model_data, MODEL_PATH)
